@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator UI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'ChulaCharas', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2d3436;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            flex: 1;
+        }
+
+        .operator-group {
+            flex: 0.6;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #636e72;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #edf2f7;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            outline: none;
+            background-color: #f8fafc;
+        }
+
+        input:focus, select:focus {
+            border-color: #667eea;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .result-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #f1f2f6;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result-title {
+            color: #7f8c8d;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        #resultDisplay {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2d3436;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>เครื่องมือคำนวณอัจฉริยะ</h2>
+        
+        <div class="input-row">
+            <div class="input-group">
+                <label>ตัวเลขที่ 1</label>
+                <input type="number" id="num1" placeholder="0">
+            </div>
+            
+            <div class="operator-group">
+                <label>ตัวเลือก</label>
+                <select id="operator" title="ตัวเลือกการคำนวณ">
+                    <option value="add">+</option>
+                    <option value="subtract">−</option>
+                    <option value="multiply">×</option>
+                    <option value="divide">÷</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>ตัวเลขที่ 2</label>
+                <input type="number" id="num2" placeholder="0">
+            </div>
+        </div>
+
+        <button onclick="calculate()">แสดงผลการคำนวณ</button>
+
+        <div class="result-box">
+            <div class="result-title">ผลลัพธ์ที่ได้</div>
+            <div id="resultDisplay">0</div>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            const n1 = parseFloat(document.getElementById('num1').value);
+            const n2 = parseFloat(document.getElementById('num2').value);
+            const op = document.getElementById('operator').value;
+            const display = document.getElementById('resultDisplay');
+
+            if (isNaN(n1) || isNaN(n2)) {
+                display.innerText = "ใส่ตัวเลขไม่ครบ";
+                display.style.color = "#e17055";
+                return;
+            }
+
+            let result = 0;
+            let symbol = "";
+
+            switch (op) {
+                case 'add':
+                    result = n1 + n2;
+                    break;
+                case 'subtract':
+                    result = n1 - n2;
+                    break;
+                case 'multiply':
+                    result = n1 * n2;
+                    break;
+                case 'divide':
+                    if (n2 === 0) {
+                        display.innerText = "หารด้วย 0 ไม่ได้";
+                        display.style.color = "#e17055";
+                        return;
+                    }
+                    result = n1 / n2;
+                    break;
+            }
+
+            // แสดงผลลัพธ์แบบจำกัดทศนิยมไม่เกิน 4 ตำแหน่งถ้ามี
+            const finalResult = Number.isInteger(result) ? result : result.toFixed(4).replace(/\.?0+$/, "");
+            display.innerText = finalResult.toLocaleString();
+            display.style.color = "#2d3436";
+        }
+    </script>
+
+</body>
+</html>
